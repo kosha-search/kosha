@@ -1,0 +1,47 @@
+[project]
+name = "kosha-client"
+version = "0.5.0"
+description = "OpenSearch-compatible Python client for the Kosha search engine"
+# The PyPI page. release-clients.yml runs `twine check --strict`, which fails
+# without it.
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+    { name = "DecoverAI", email = "engineering@decoverai.com" },
+]
+urls = { Homepage = "https://github.com/kosha-search/kosha", Source = "https://github.com/kosha-search/kosha" }
+
+# The generated stubs package is optional; without it, the client falls back to
+# direct HTTP calls (same as v0.1.x behavior).
+dependencies = []
+
+[project.optional-dependencies]
+stubs = ["kosha-client-stubs>=0.1"]
+# The MCP server (`kosha-mcp`, kosha_client.mcp_server).
+mcp = ["mcp>=1.20,<2", "google-re2>=1.1"]
+# Hosted `kosha-mcp --auth oauth` (kosha_client.mcp_hosted): JWT verification and S3 upload signing.
+hosted = ["mcp>=1.20,<2", "google-re2>=1.1", "pyjwt[crypto]>=2.8", "boto3>=1.28"]
+# `kosha-ingest` (kosha_client.ingest): PDF and DOCX text extraction.
+ingest = ["pypdf>=4", "python-docx>=1.1"]
+# Sandboxed ingest worker (`kosha-ingest-worker`, kosha_client.ingest_worker).
+ingest-worker = ["pypdf>=4", "python-docx>=1.1", "boto3>=1.28"]
+# AI framework integrations (kosha_client.adapters.*).
+langchain = ["langchain-core>=0.2"]
+llamaindex = ["llama-index-core>=0.11"]
+ai = ["langchain-core>=0.2", "llama-index-core>=0.11"]
+
+[project.scripts]
+kosha-mcp = "kosha_client.mcp_server:main"
+kosha-ingest = "kosha_client.ingest:main"
+kosha-ingest-worker = "kosha_client.ingest_worker:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+# Without this the wheel also ships `tests/` as a top-level `tests` package
+# in site-packages.
+include = ["kosha_client*"]

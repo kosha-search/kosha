@@ -1,0 +1,5 @@
+[toolchain]
+# Pinned so a new Rust release cannot turn CI red with new clippy lints. Keep it
+# the same as the cargo-chef image tag in the Dockerfile and update both together.
+channel = "1.97.1"
+components = ["rustfmt", "clippy"]

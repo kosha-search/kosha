@@ -1,0 +1,37 @@
+[package]
+name = "kosha-vector-spfresh"
+description = "SPFresh/SPANN-style posting-based ANN index with LIRE split/merge/reassign: builds kosha segments' vector indexes and merges them in compaction; see README.md"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+
+[dev-dependencies]
+# Test-only resident index experiment (src/rabitq/packed).
+bytemuck = "1"
+cap = { version = "0.1.2", features = ["stats"] }
+wide = "0.7.33"
+serde_json = { workspace = true }
+criterion = { version = "0.5", features = ["html_reports"] }
+# Bench-only, one-directional: lets benches/build_query_cost.rs compare
+# against kosha's *real* build_hnsw/CosinePoint/flat_knn. src/ never depends
+# on kosha-segment or kosha-query.
+kosha-segment = { path = "../kosha-segment", features = ["packed-replay"] }
+kosha-query = { path = "../kosha-query" }
+instant-distance = "0.6"
+
+[target.'cfg(target_arch = "x86_64")'.dev-dependencies]
+safe_arch = "0.7.4"
+
+[[bench]]
+name = "build_query_cost"
+harness = false
+
+[[bench]]
+name = "distance_kernels"
+harness = false

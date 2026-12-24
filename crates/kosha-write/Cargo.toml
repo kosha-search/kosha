@@ -1,0 +1,80 @@
+[package]
+name = "kosha-write"
+description = "Write path: WAL, per-namespace buffer, flush-to-segment, compaction (DESIGN.md §7)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kosha-core = { path = "../kosha-core" }
+kosha-segment = { path = "../kosha-segment" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+crc32c = "0.6"
+uuid = { version = "1", features = ["v4"] }
+zstd = "0.13"
+# Named failpoints on the durability path (#257). The macros compile to
+# nothing unless the `failpoints` feature is on, and even then every point
+# is inert until a test configures it.
+fail = "0.5"
+
+[features]
+default = []
+failpoints = ["fail/failpoints"]
+cjk = ["kosha-core/cjk", "kosha-segment/cjk"]
+
+[dev-dependencies]
+# Unique, self-removing scratch dirs for tests (concurrent `cargo test` runs
+# must not share a fixed temp-dir name).
+tempfile = "3"
+criterion = { version = "0.5", features = ["html_reports"] }
+kosha-query = { path = "../kosha-query" }
+proptest = "1"
+cap = { version = "0.1.2", features = ["stats"] }
+
+[[test]]
+name = "interleavings"
+required-features = ["failpoints"]
+
+[[test]]
+name = "after_durable"
+required-features = ["failpoints"]
+
+[[test]]
+name = "split_mode_races"
+required-features = ["failpoints"]
+
+[[bench]]
+name = "sustained_concurrent_flush"
+harness = false
+
+[[bench]]
+name = "log_firehose"
+harness = false
+
+[[bench]]
+name = "wide_schema"
+harness = false
+
+[[bench]]
+name = "upsert_write_amplification"
+harness = false
+
+[[bench]]
+name = "wal_group_commit"
+harness = false
+
+[[bench]]
+name = "s3_wal_ack"
+harness = false
+
+[[bench]]
+name = "ingest_throughput"
+harness = false
+
+[[bench]]
+name = "bulk_load_s3_wal"
+harness = false

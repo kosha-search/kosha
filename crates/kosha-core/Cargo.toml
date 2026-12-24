@@ -1,0 +1,28 @@
+[package]
+name = "kosha-core"
+description = "Shared types for Kosha (namespace/segment identifiers, common errors)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Dictionary-backed Chinese/Japanese/Korean tokenizers via Lindera (#814).
+cjk = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+roaring = "0.11"
+regex = "1"
+base64 = "0.22"
+sha2 = "0.10"
+jiff = { version = "1.0.1", default-features = false, features = ["std", "tzdb-bundle-always"] }
+
+[dev-dependencies]
+# Unique, self-removing scratch dirs for tests (concurrent `cargo test` runs
+# must not share a fixed temp-dir name).
+tempfile = "3"

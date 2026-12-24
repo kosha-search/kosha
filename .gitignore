@@ -1,0 +1,60 @@
+# Rust build artifacts. Cargo.lock is intentionally committed: this workspace
+# ships a binary and the lockfile is the reproducible-build contract.
+/target
+**/*.rs.bk
+
+# OS / editor noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python bytecode
+**/__pycache__/
+*.pyc
+*.egg-info
+
+# Generated code (can be regenerated from proto)
+/gen
+
+# Python build artifacts
+**/dist/
+# setuptools' build/ under a package: pip builds a local path in place, and
+# build_py keeps a build/lib copy that is not older than its source, so a
+# committed one shadows the checkout (finding 41).
+/clients/*/build/
+
+# Local dev volumes (docker-compose)
+/volumes
+
+# Local benchmark output (scripts/bench/compare/run_local.sh)
+/scripts/bench/compare/out/
+
+# OpenAPI generation scratch and the pinned API tool binaries (make openapi)
+/build
+
+# Secrets and credentials. Never commit these; the gitleaks workflow
+# (.github/workflows/secrets.yml) and GitHub push protection back this up.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+kubeconfig*
+*.kubeconfig
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+**/.terraform/
+**/.terraform.lock.hcl
+credentials.json
+service-account*.json
+.npmrc
+.pypirc
