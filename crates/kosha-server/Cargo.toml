@@ -49,7 +49,9 @@ kosha-cache = { path = "../kosha-cache" }
 kosha-opensearch = { path = "../kosha-opensearch" }
 serde = { workspace = true }
 serde_json = { workspace = true }
-aws-sdk-s3 = { version = "1", optional = true }
+# Default features minus `rustls`, which adds a second, outdated TLS stack
+# (rustls 0.21, h2 0.3) that the default HTTPS client does not use.
+aws-sdk-s3 = { version = "1", optional = true, default-features = false, features = ["sigv4a", "http-1x", "default-https-client", "rt-tokio"] }
 aws-config = { version = "1", optional = true }
 # `retry::ErrorKind` of a dispatch failure, to classify S3 errors as
 # transient (s3_storage::s3_error_is_transient). Already in the lockfile
@@ -100,7 +102,7 @@ fail = "0.5"
 # and token randomness, and sealing organizations' OIDC client secrets
 # (AES-256-GCM). Already in the tree as rustls's crypto provider; no
 # default features, so nothing new is built.
-aws-lc-rs = { version = "=1.17.3", default-features = false, features = ["aws-lc-sys"] }
+aws-lc-rs = { version = "=1.18.2", default-features = false, features = ["aws-lc-sys"] }
 # Certificate verification for the console's SMTP mailer (STARTTLS or
 # implicit TLS), the same OS-trust verifier reqwest already uses.
 rustls-platform-verifier = "=0.7.0"
