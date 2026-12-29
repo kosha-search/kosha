@@ -36,6 +36,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      # The full test build needs more than the runner's free space, so drop
+      # preinstalled toolkits this job does not use.
+      - run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
       - run: rustup show active-toolchain || rustup toolchain install
       - run: ${{ matrix.run }}
 
